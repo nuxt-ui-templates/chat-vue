@@ -7,6 +7,7 @@ import type { GoogleLanguageModelOptions } from '@ai-sdk/google'
 import { google } from '@ai-sdk/google'
 import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai'
 import { openai } from '@ai-sdk/openai'
+import { checkBotId } from 'botid/server'
 import { useUserSession } from '../../../utils/session'
 import { useDrizzle, tables, eq, and } from '../../../utils/drizzle'
 import { userMessageSchema } from '../../../utils/messages'
@@ -17,6 +18,12 @@ import { chartTool } from '../../../utils/tools/chart'
 import { MODELS } from '../../../../shared/utils/models'
 
 export default defineHandler(async (event) => {
+  // BotID only runs on Vercel, it needs the deployment's OIDC token
+  const { isBot } = process.env.VERCEL ? await checkBotId() : { isBot: false }
+  if (isBot) {
+    throw new HTTPError({ statusCode: 403, statusMessage: 'Forbidden' })
+  }
+
   const session = await useUserSession(event)
 
   const { id } = await getValidatedRouterParams(event, z.object({

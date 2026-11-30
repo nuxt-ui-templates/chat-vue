@@ -7,8 +7,17 @@ import { routes, handleHotUpdate } from 'vue-router/auto-routes'
 import { setupLayouts } from 'virtual:generated-layouts'
 import { createHead } from '@unhead/vue/client'
 import ui from '@nuxt/ui/vue-plugin'
+import { initBotId } from 'botid/client/core'
 
 import App from './App.vue'
+
+// Vercel checks the requests that create a chat or reach the model come from a browser, see `server/routes/api/chats/[id].post.ts`
+initBotId({
+  protect: [
+    { path: '/api/chats', method: 'POST' },
+    { path: '/api/chats/*', method: 'POST' }
+  ]
+})
 
 const app = createApp(App)
 
