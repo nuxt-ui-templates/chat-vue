@@ -16,6 +16,7 @@
     "@ai-sdk/google": "^4.0.133",
     "@ai-sdk/openai": "^4.0.130",
     "@ai-sdk/vue": "^4.0.191",
+    "@comark/plugin-shiki": "^0.10.0",
     "@comark/vue": "^0.10.0",
     "@iconify/vue": "^5.0.6",
     "@libsql/client": "^0.18.0",
