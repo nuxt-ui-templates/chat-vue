@@ -5,6 +5,7 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 import { useChats } from '../composables/useChats'
 import { useUserSession } from '../composables/useUserSession'
 import { useChatActions } from '../composables/useChatActions'
+import Logo from '../components/Logo.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -74,12 +75,9 @@ defineShortcuts({
         <ULink
           v-if="!collapsed"
           to="/"
-          class="flex items-center gap-0.5 outline-primary/25 focus-visible:outline-3 rounded-md"
+          class="flex items-end gap-0.5 outline-primary/25 focus-visible:outline-3 rounded-md"
         >
-          <UIcon
-            name="i-logos-vue"
-            class="h-5 w-auto shrink-0"
-          />
+          <Logo class="h-8 w-auto shrink-0" />
           <span class="text-xl font-bold text-highlighted">Chat</span>
         </ULink>
 
