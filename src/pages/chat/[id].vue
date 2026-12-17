@@ -244,33 +244,29 @@ onMounted(() => {
 </script>
 
 <template>
-  <UDashboardPanel
+  <div
     v-if="data?.id"
-    id="chat"
-    class="relative min-h-0"
-    :ui="{ body: 'p-0 sm:p-0 overscroll-none scroll-pt-(--ui-header-height)' }"
+    class="relative flex flex-col flex-1 min-w-0 min-h-0"
   >
-    <template #header>
-      <Navbar>
-        <template #title>
-          <ChatTitle
-            :chat-id="data!.id"
-            :title="title"
-            :is-owner="isOwner"
-            @update:title="title = $event"
-          />
-        </template>
-
-        <ChatVisibility
-          v-if="isOwner"
+    <Navbar>
+      <template #title>
+        <ChatTitle
           :chat-id="data!.id"
-          :visibility="visibility"
-          @update:visibility="visibility = $event"
+          :title="title"
+          :is-owner="isOwner"
+          @update:title="title = $event"
         />
-      </Navbar>
-    </template>
+      </template>
 
-    <template #body>
+      <ChatVisibility
+        v-if="isOwner"
+        :chat-id="data!.id"
+        :visibility="visibility"
+        @update:visibility="visibility = $event"
+      />
+    </Navbar>
+
+    <div class="flex flex-col flex-1 overflow-y-auto overscroll-none scroll-pt-(--ui-header-height)">
       <UContainer class="flex-1 flex flex-col gap-4 sm:gap-6">
         <UChatMessages
           should-auto-scroll
@@ -344,8 +340,8 @@ onMounted(() => {
           </template>
         </UChatMessages>
       </UContainer>
-    </template>
-  </UDashboardPanel>
+    </div>
+  </div>
 
   <UContainer
     v-else
