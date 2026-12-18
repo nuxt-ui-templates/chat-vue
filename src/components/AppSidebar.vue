@@ -36,7 +36,8 @@ const items = computed(() => groups.value?.flatMap((group) => {
     ...item,
     slot: 'chat' as const,
     icon: undefined,
-    class: item.label === 'Untitled' ? 'text-muted' : ''
+    class: item.label === 'Untitled' ? 'text-muted' : '',
+    onSelect: closeMenu
   }))]
 }))
 
@@ -63,6 +64,7 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
     v-model:open="sidebarOpen"
     collapsible="icon"
     variant="inset"
+    :menu="{ title: 'Navigation' }"
   >
     <template #header="{ state, close }">
       <ULink
@@ -99,7 +101,8 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
           label: 'New chat',
           to: '/',
           kbds: ['meta', 'o'],
-          icon: 'i-lucide-circle-plus'
+          icon: 'i-lucide-circle-plus',
+          onSelect: closeMenu
         }, {
           label: 'Search',
           icon: 'i-lucide-search',
