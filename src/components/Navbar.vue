@@ -5,10 +5,10 @@ const sidebarOpen = useSidebarOpen()
 </script>
 
 <template>
-  <UHeader
+  <UDashboardNavbar
     :toggle="false"
-    class="absolute top-0 inset-x-0 z-10 border-b-0 bg-transparent"
-    :ui="{ container: 'max-w-none sm:px-4 lg:px-4', left: 'min-w-0', right: 'shrink-0' }"
+    class="absolute top-0 inset-x-0 border-b-0 z-10 backdrop-blur-sm sm:px-4"
+    :ui="{ left: 'min-w-0' }"
   >
     <template #left>
       <UButton
@@ -37,5 +37,5 @@ const sidebarOpen = useSidebarOpen()
         aria-label="New chat"
       />
     </template>
-  </UHeader>
+  </UDashboardNavbar>
 </template>
