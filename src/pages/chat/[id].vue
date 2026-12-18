@@ -15,7 +15,7 @@ import ChatMessageActions from '../../components/chat/message/MessageActions.vue
 import ChatVisibility from '../../components/chat/ChatVisibility.vue'
 import ChatTitle from '../../components/chat/ChatTitle.vue'
 import ChatIndicator from '../../components/chat/Indicator.vue'
-import Navbar from '../../components/Navbar.vue'
+import AppNavbar from '../../components/AppNavbar.vue'
 import ChatPrompt from '../../components/chat/Prompt.vue'
 import { useChatSettings } from '../../composables/useChatSettings'
 import type { Vote } from '../../../server/utils/drizzle'
@@ -248,7 +248,7 @@ onMounted(() => {
     v-if="data?.id"
     class="relative flex flex-col flex-1 min-w-0 min-h-0"
   >
-    <Navbar>
+    <AppNavbar>
       <template #title>
         <ChatTitle
           :chat-id="data!.id"
@@ -264,7 +264,7 @@ onMounted(() => {
         :visibility="visibility"
         @update:visibility="visibility = $event"
       />
-    </Navbar>
+    </AppNavbar>
 
     <div class="flex flex-col flex-1 overflow-y-auto overscroll-none scroll-pt-(--ui-header-height)">
       <UContainer class="flex-1 flex flex-col gap-4 sm:gap-6">

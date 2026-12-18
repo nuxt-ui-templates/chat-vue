@@ -5,7 +5,7 @@ import { $fetch } from 'ofetch'
 import { useChats } from '../composables/useChats'
 import { useCsrf } from '../composables/useCsrf'
 import { useUserSession } from '../composables/useUserSession'
-import Navbar from '../components/Navbar.vue'
+import AppNavbar from '../components/AppNavbar.vue'
 import ChatPrompt from '../components/chat/Prompt.vue'
 
 const { fetchChats } = useChats()
@@ -77,7 +77,7 @@ const quickChats = [
 
 <template>
   <div class="relative flex flex-col flex-1 min-w-0 min-h-0">
-    <Navbar />
+    <AppNavbar />
 
     <div class="flex flex-col flex-1 overflow-y-auto">
       <UContainer class="flex-1 flex flex-col justify-center gap-4 sm:gap-6 py-8">
