@@ -64,7 +64,6 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
     v-model:open="sidebarOpen"
     collapsible="icon"
     variant="inset"
-    rail
     :menu="{ title: 'Navigation' }"
     :ui="{ body: 'py-2' }"
   >
