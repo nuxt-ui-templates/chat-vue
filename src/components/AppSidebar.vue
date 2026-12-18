@@ -71,6 +71,7 @@ function getChatActions(item: { id: string, label: string }): DropdownMenuItem[]
         v-if="state === 'expanded'"
         to="/"
         class="flex items-end gap-0.5 outline-primary/25 focus-visible:outline-3 rounded-md"
+        @click="closeMenu"
       >
         <AppLogo class="h-8 w-auto shrink-0" />
         <span class="text-xl font-bold text-highlighted">Chat</span>
